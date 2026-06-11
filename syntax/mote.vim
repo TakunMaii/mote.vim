@@ -27,15 +27,16 @@ syntax match moteNumber /\<[0-9][0-9_]*\(\.[0-9][0-9_]*\)\?\>/
 
 syntax keyword moteTodo TODO FIXME XXX NOTE contained
 
-syntax region moteLineComment start=+//+ end=+$+ keepend contains=moteTodo
-syntax region moteBlockComment start=+/\*+ end=+\*/+ keepend contains=moteTodo
-
 syntax region moteString start=+"+ skip=+\\\\\|\\"+ end=+"+ keepend
 syntax region moteChar start=+'+ skip=+\\\\\|\\'+ end=+'+ keepend
 
 syntax match moteOperator /&&\|||/
 syntax match moteOperator /==\|!=\|<=\|>=\|<<\|>>/
 syntax match moteOperator /[=+\-*\/%&|^~!<>.:;,@]/
+
+" Keep comment starters from being consumed by moteOperator.
+syntax region moteLineComment start=+//+ end=+$+ keepend contains=moteTodo containedin=ALLBUT,moteString,moteChar
+syntax region moteBlockComment start=+/\*+ end=+\*/+ keepend contains=moteTodo containedin=ALLBUT,moteString,moteChar
 
 highlight default link moteKeyword Keyword
 highlight default link moteConditional Conditional
