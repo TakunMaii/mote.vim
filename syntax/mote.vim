@@ -35,8 +35,12 @@ syntax match moteOperator /==\|!=\|<=\|>=\|<<\|>>/
 syntax match moteOperator /[=+\-*\/%&|^~!<>.:;,@]/
 
 " Keep comment starters from being consumed by moteOperator.
-syntax region moteLineComment start=+//+ end=+$+ keepend contains=moteTodo containedin=ALLBUT,moteString,moteChar
-syntax region moteBlockComment start=+/\*+ end=+\*/+ keepend contains=moteTodo containedin=ALLBUT,moteString,moteChar
+" Exclude existing comments so `//` and `/*` inside comments stay plain comment text.
+syntax region moteLineComment start=+//+ end=+$+ keepend contains=moteTodo containedin=ALLBUT,moteString,moteChar,moteLineComment,moteBlockComment
+syntax region moteBlockComment start=+/\*+ end=+\*/+ keepend contains=moteTodo containedin=ALLBUT,moteString,moteChar,moteLineComment,moteBlockComment
+
+" Keep multi-line C-style comments synchronized when entering the buffer mid-file.
+syntax sync ccomment moteBlockComment
 
 highlight default link moteKeyword Keyword
 highlight default link moteConditional Conditional
